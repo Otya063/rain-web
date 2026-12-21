@@ -28,6 +28,10 @@
             text: 'Distribution',
             icon: 'package_2',
         },
+        huntingRoad: {
+            text: 'Hunting Road',
+            icon: 'swords',
+        },
     }; // メニューリスト
 </script>
 

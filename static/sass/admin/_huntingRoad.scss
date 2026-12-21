@@ -1,0 +1,175 @@
+@charset "UTF-8";
+
+/* 狩煉道データの編集（HuntingRoadComp）
+========================================================= */
+.console_article .console_contents {
+    // 説明文
+    .hunting_road_note {
+        color: #65696a;
+        line-height: 1.6;
+    }
+
+    // 書き出せない理由
+    .hunting_road_errors {
+        max-height: 300px;
+        overflow-y: auto;
+        margin-bottom: 10px;
+        padding: 10px 15px;
+        border: 1px solid #de6161;
+        border-radius: 4px;
+        color: #de6161;
+
+        li {
+            margin-left: 20px;
+            list-style: disc;
+        }
+    }
+
+    // ボタン横の文字
+    .hunting_road_file {
+        align-self: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    // モードなどの切り替えボタン
+    .hunting_road_tabs {
+        flex-wrap: wrap;
+    }
+
+    .hunting_road_buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    // 項目名付きの入力欄
+    .hunting_road_field {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+
+        select {
+            max-width: 220px;
+        }
+    }
+
+    // 入力欄共通
+    .hunting_road_field,
+    .hunting_road_table,
+    .contents_desc {
+        input[type='number'],
+        input[type='text'],
+        select {
+            height: 32px;
+            padding: 0 6px;
+            border: 1px solid #d5d2cf;
+            border-radius: 3px;
+            background: #fff;
+            color: #333333;
+
+            &:disabled {
+                opacity: 0.4;
+            }
+        }
+
+        // 共通のスタイルで消えているため、表示する
+        input[type='checkbox'] {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            appearance: auto;
+            cursor: pointer;
+        }
+    }
+
+    .hunting_road_number {
+        width: 85px;
+    }
+
+    // 順番
+    .hunting_road_rotation {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+        gap: 10px;
+
+        &_item {
+            display: grid;
+            gap: 4px;
+            padding: 6px;
+            border: 1px solid #d5d2cf;
+            border-radius: 3px;
+
+            // 今使われているモード
+            &.current {
+                background: #ebf1f4;
+            }
+
+            span {
+                font-size: 1.4rem;
+                white-space: nowrap;
+            }
+        }
+    }
+
+    // 階、出現の表、狩煉道ポイントの表
+    .console_contents_table_wrapper {
+        overflow-x: auto;
+
+        .hunting_road_table {
+            &.spawns {
+                min-width: 740px;
+            }
+
+            &.points {
+                min-width: 740px;
+
+                .hunting_road_number {
+                    width: 70px;
+                }
+            }
+
+            .monster {
+                width: 190px;
+            }
+
+            .status {
+                width: 130px;
+            }
+
+            .difficulty {
+                width: 150px;
+            }
+
+            .weight {
+                width: 95px;
+            }
+
+            .delete {
+                width: 40px;
+            }
+
+            // 1つの欄に2段で並べる
+            td > select,
+            .hunting_road_monster {
+                display: block;
+                width: 100%;
+                margin: 2px 0;
+            }
+
+            // 1つ目の候補になる確率
+            .hunting_road_chance {
+                display: block;
+                padding-left: 6px;
+            }
+
+            .hunting_road_check {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+        }
+    }
+}

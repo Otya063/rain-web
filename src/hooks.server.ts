@@ -59,7 +59,8 @@ export const handle: Handle = async ({ event, resolve }) => {
     // リクエストごとにDB接続を生成し、そのリクエストの処理が終わったら接続も破棄する
     // （Cloudflare Workersは異なるリクエスト間でI/Oオブジェクトを共有できないため）
     return runWithDb(dbConfig, async () => {
-        if (event.url.pathname === '/admin/') {
+        // URLの文字列で比べると、/admin/__data.jsonや/%61dmin/などの別の書き方で確認を避けられるため、実際に使われるルートで判定する
+        if (event.route.id?.startsWith('/(app)/admin')) {
             console.log('[Admins Normal Browsing.]');
 
             // 本番環境の時、ユーザーが管理者か確認
