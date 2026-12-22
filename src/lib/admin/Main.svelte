@@ -2,6 +2,7 @@
     import type { ActionData, PageData } from '../../routes/(app)/admin/$types';
     import Banner from '$lib/admin/BannerComp/Banner.svelte';
     import Distribution from '$lib/admin/DistributionComp/Distribution.svelte';
+    import HuntingRoad from '$lib/admin/HuntingRoadComp/HuntingRoad.svelte';
     // import Information from '$lib/admin/InformationComp/Information.svelte';
     import User from '$lib/admin/UserComp/User.svelte';
     import Clan from '$lib/admin/ClanComp/Clan.svelte';
@@ -54,7 +55,7 @@
 
 {#if $adminTabValue === 'system'}
     <LauncherSystem {systemData} {isMobile} createdRainServer={form?.createdRainServer} bind:rainServerAddMode />
-<!-- {:else if $adminTabValue === 'information'}
+    <!-- {:else if $adminTabValue === 'information'}
     <Information bind:infoAddMode createdInformation={form?.createdInformation} {isMobile} /> -->
 {:else if $adminTabValue === 'user'}
     <User searchedUsers={form?.searchedUsers} {isMobile} />
@@ -71,6 +72,8 @@
         createdDistribution={form?.createdDistribution}
         searchedDistributions={form?.searchedDistributions}
     />
+{:else if $adminTabValue === 'huntingRoad'}
+    <HuntingRoad />
 {/if}
 
 <!-- scroll-hint用cssインポート -->

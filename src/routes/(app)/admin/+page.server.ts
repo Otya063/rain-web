@@ -1,5 +1,6 @@
 import type { Action, Actions, PageServerLoad } from './$types';
 import { error, fail } from '@sveltejs/kit';
+import { Buffer } from 'node:buffer';
 import { DateTime } from 'luxon';
 import { R2_BNR_UNIQUE_URL } from '$env/static/private';
 import {
@@ -17,7 +18,7 @@ import {
     type RainServerEditableItemType,
 } from '$types';
 import { getCourseByObjData, discordLinkConvertor, conv2DArrayToObject, isNumber, ManageDistribution, convHrToHrp } from '$utils/client';
-import { checkBannerImage, deleteBannerFromR2, PostgresManager, uploadBannerToR2 } from '$utils/server';
+import { checkBannerImage, deleteBannerFromR2, packHuntingRoad, PostgresManager, unpackHuntingRoad, uploadBannerToR2 } from '$utils/server';
 
 const emptyMsg = 'Input value is empty.';
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)); // タイマー実行中に送信するとメッセージが即座に消えるのを防ぐ
@@ -167,10 +168,7 @@ const deleteRainServer: Action = async ({ request }) => {
 
         return {
             success: true,
-            message:
-                deleteServerIds.length === 1
-                    ? `The server (Name: ${deleteServerNames[0]}) has been successfully deleted.`
-                    : `${deleteServerIds.length} servers have been successfully deleted.`,
+            message: deleteServerIds.length === 1 ? `The server (Name: ${deleteServerNames[0]}) has been successfully deleted.` : `${deleteServerIds.length} servers have been successfully deleted.`,
         };
     } catch (err) {
         if (err instanceof Error) {
@@ -1309,6 +1307,36 @@ const deleteClaimedDistribution: Action = async ({ request }) => {
     }
 };
 
+const openHuntingRoad: Action = async ({ request }) => {
+    try {
+        const file = (await request.formData()).get('file') as File;
+        const data = unpackHuntingRoad(new Uint8Array(await file.arrayBuffer()));
+
+        return {
+            success: true,
+            message: 'The Hunting Road data has been successfully opened.',
+            huntingRoadFile: Buffer.from(data).toString('base64'),
+        };
+    } catch (err) {
+        return fail(400, { error: true, message: err instanceof Error ? err.message : 'Unexpected Error' });
+    }
+};
+
+const exportHuntingRoad: Action = async ({ request }) => {
+    try {
+        const file = (await request.formData()).get('file') as File;
+        const data = packHuntingRoad(new Uint8Array(await file.arrayBuffer()));
+
+        return {
+            success: true,
+            message: 'The Hunting Road data has been successfully exported.',
+            huntingRoadFile: Buffer.from(data).toString('base64'),
+        };
+    } catch (err) {
+        return fail(400, { error: true, message: err instanceof Error ? err.message : 'Unexpected Error' });
+    }
+};
+
 export const actions: Actions = {
     updateSystemMode,
     createRainServer,
@@ -1344,4 +1372,6 @@ export const actions: Actions = {
     deleteDistribution,
     createDistribution,
     deleteClaimedDistribution,
+    openHuntingRoad,
+    exportHuntingRoad,
 };

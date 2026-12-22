@@ -1,6 +1,7 @@
 import { writable } from 'svelte/store';
 
 export * from './distribution';
+export * from './huntingRoad';
 export * from './modal';
 export * from './temp';
 export * from './user';

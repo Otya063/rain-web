@@ -4,6 +4,7 @@ export * from './banner';
 export * from './binary';
 export * from './course';
 export * from './distribution';
+export * from './huntingRoad';
 export * from './information';
 export * from './modal';
 export * from './postgres';
